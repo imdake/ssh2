@@ -1,0 +1,36 @@
+name: Bug report / 问题反馈
+description: Something does not work / 某个功能不正常
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove addresses, user names and passwords before you post. 提交前请去掉真实的地址、用户名和密码。
+        Security problems: use [private reporting](https://github.com/imdake/ssh2/security/advisories/new) instead. 安全问题请走私密渠道。
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? / 发生了什么，期望是什么？
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+    validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `ssh2 doctor <name>` / 诊断输出
+      description: For connection problems. / 连接问题请附上。
+      render: text
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment / 环境
+      value: |
+        ssh2 version:
+        ssh -V:
+        Computer (macOS / Linux distribution):
+        Terminal:
+        Server system:
+    validations: { required: true }

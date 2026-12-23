@@ -1,0 +1,25 @@
+# 自制主题：复制这个文件，改名后放进 ~/.config/ssh2/themes/，按 t 就能选到。
+# 没写的颜色使用默认主题的值。背景色由终端决定，这里不设置。
+# Your own theme: copy this file to ~/.config/ssh2/themes/ under a new name and
+# press t. Missing colors come from the default theme. The background is the one
+# of your terminal.
+
+[dark]
+text     = "#cdd6f4"   # 正文 / text
+muted    = "#7f849c"   # 次要文字 / less important text
+accent   = "#89b4fa"   # 快捷键、光标、焦点 / keys, cursor, focus
+border   = "#45475a"   # 分隔线和边框 / lines and boxes
+selected = "#313244"   # 选中行的背景 / background of the selected row
+danger   = "#f38ba8"
+warn     = "#f9e2af"
+ok       = "#a6e3a1"
+
+[light]
+text     = "#4c4f69"
+muted    = "#8c8fa1"
+accent   = "#1e66f5"
+border   = "#ccd0da"
+selected = "#dce0e8"
+danger   = "#d20f39"
+warn     = "#df8e1d"
+ok       = "#40a02b"

@@ -1,0 +1,19 @@
+[dark]
+text     = "#d8dee9"
+muted    = "#7b88a1"
+accent   = "#88c0d0"
+border   = "#434c5e"
+selected = "#3b4252"
+danger   = "#bf616a"
+warn     = "#ebcb8b"
+ok       = "#a3be8c"
+
+[light]
+text     = "#2e3440"
+muted    = "#7b88a1"
+accent   = "#5e81ac"
+border   = "#d8dee9"
+selected = "#e5e9f0"
+danger   = "#b0424d"
+warn     = "#9a6b00"
+ok       = "#5f7f45"

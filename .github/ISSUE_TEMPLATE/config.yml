@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem / 安全问题
+    url: https://github.com/imdake/ssh2/security/advisories/new
+    about: Report it privately / 私密报告

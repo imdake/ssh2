@@ -1,0 +1,38 @@
+version: 2
+project_name: ssh2
+
+builds:
+  - env: [CGO_ENABLED=0]
+    goos: [darwin, linux]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags: ["-s -w -X main.version={{ .Version }}"]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files: [LICENSE, README.md, README.zh-CN.md, CHANGELOG.md, CHANGELOG.zh-CN.md]
+
+nfpms:
+  - package_name: ssh2
+    maintainer: "likexin <https://likexin.cn>"
+    homepage: https://github.com/imdake/ssh2
+    description: SSH manager for the terminal that builds on your own OpenSSH
+    license: MIT
+    formats: [deb, rpm]
+    dependencies: [openssh-client]
+    recommends: [libsecret-tools]
+    overrides:
+      rpm:
+        dependencies: [openssh-clients]
+        recommends: [libsecret]
+
+checksum:
+  name_template: checksums.txt
+
+release:
+  draft: true # look at the notes, then publish by hand
+  prerelease: auto
+
+changelog:
+  use: github-native

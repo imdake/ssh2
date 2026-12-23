@@ -1,0 +1,23 @@
+# 保存后界面立即生效。删掉某一行就会恢复默认值。
+# Changes apply as soon as you save. Remove a line to get its default back.
+
+theme   = "default"   # default, or a file in themes/ without .toml
+mode    = "auto"      # auto / dark / light
+border  = "line"      # line / rounded / none
+density = "compact"   # compact / comfortable
+columns = ["name", "tags", "status"]   # name tags address last status
+
+# 只想改个别颜色时写在这里，对所有主题都生效：
+# Override single colors of every theme here:
+# text muted accent border selected danger warn ok
+[dark]
+# accent = "#7aa2f7"
+
+[light]
+# accent = "#2e5fd0"
+
+# 标签颜色 / tag colors: danger warn ok accent muted text, or "#rrggbb"
+[tags]
+prod = "danger"
+test = "warn"
+dev  = "ok"

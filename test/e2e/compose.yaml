@@ -1,0 +1,47 @@
+# Real OpenSSH servers and a client with its own keyring. Nothing here touches
+# ~/.ssh or the keychain of the computer that runs the test: ./run.sh
+name: ssh2-e2e
+
+x-server: &server
+  build: { context: ., dockerfile: server.Dockerfile }
+  image: ssh2-e2e-server
+  init: true
+
+services:
+  bastion:
+    <<: *server
+    hostname: bastion
+    environment: { LOGIN: "jump:jump pass" }
+    networks: [edge, inner]
+  web: # only reachable through the bastion
+    <<: *server
+    hostname: web
+    environment: { LOGIN: "root:web pass" }
+    networks: [inner]
+  app: # sudo wants the root password, not the one of deploy
+    <<: *server
+    hostname: app
+    environment: { LOGIN: "deploy:app pass", ROOT_PASSWORD: "sudo pass" }
+    networks: [edge]
+  legacy: # speaks only algorithms that current ssh versions refuse
+    <<: *server
+    hostname: legacy
+    environment:
+      LOGIN: "root:old pass"
+      SSHD_EXTRA: |
+        HostKeyAlgorithms ssh-rsa
+        KexAlgorithms diffie-hellman-group14-sha1
+        Ciphers aes128-cbc
+        MACs hmac-sha1
+    networks: [edge]
+  client:
+    build: { context: ../.., dockerfile: test/e2e/client.Dockerfile }
+    image: ssh2-e2e-client
+    init: true
+    depends_on: [bastion, web, app, legacy]
+    networks: [edge]
+
+networks:
+  edge:
+  inner:
+    internal: true

@@ -1,0 +1,18 @@
+# session.exp <command>...  runs a command that opens a session, accepts new
+# host keys, types $PASSWORD when asked, agrees to save it, and logs out.
+set timeout 30
+set stty_init "rows 30 columns 110"
+spawn {*}$argv
+expect {
+    -ex "(yes/no" { send "yes\r"; exp_continue }
+    -re {password: $} { send "$env(PASSWORD)\r"; exp_continue }
+    -re {[$#] $} { send "echo in-\$(hostname); exit\r" }
+    timeout { puts "\nTIMEOUT"; exit 9 }
+    eof { puts "\nEOF"; exit 8 }
+}
+expect {
+    -re {\[Y/n\] $} { send "y\r"; exp_continue }
+    timeout { puts "\nTIMEOUT"; exit 9 }
+    eof {}
+}
+exit [lindex [wait] 3]

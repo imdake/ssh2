@@ -1,0 +1,17 @@
+# 最简单的插件：一个 shell 脚本，从环境变量读取当前机器，输出会显示在界面里。
+# The simplest plugin: a shell script that reads the host from the environment.
+# Its output is shown in the interface.
+#
+# SSH2_LANG SSH2_GROUP，选中单台机器时还有 / and for a single host:
+# SSH2_HOST SSH2_ADDR SSH2_PORT SSH2_USER SSH2_JUMP SSH2_TAGS
+#
+# 密码不会传给插件 / Plugins never receive passwords.
+
+name = "ssh-config"
+
+[[actions]]
+key      = "c"
+title    = "生成 SSH 配置片段"
+title_en = "Print SSH config"
+scope    = "host"          # host: 单台机器 / one host; any: 机器和分组 / hosts and groups
+run      = ["./run.sh"]

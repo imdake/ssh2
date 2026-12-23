@@ -1,0 +1,16 @@
+# 处理多台机器的插件：从标准输入读取 JSON。选中分组时 hosts 包含组内所有机器。
+# A plugin for many hosts: it reads JSON from stdin. For a group, hosts has all
+# of its members.
+#
+# {"version": 1, "lang": "zh", "group": "acme",
+#  "hosts": [{"name": "acme-web", "addr": "10.0.0.11", "port": 22, "user": "root",
+#             "jump": "acme-bastion", "tags": ["prod"], "note": "VPN"}]}
+
+name = "ansible-inventory"
+
+[[actions]]
+key      = "i"
+title    = "生成 Ansible 清单"
+title_en = "Print Ansible inventory"
+scope    = "any"
+run      = ["python3", "./run.py"]
